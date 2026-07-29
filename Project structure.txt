@@ -1,0 +1,27 @@
+## FastAPI Project dir structure
+
+
+app/
+	main.py					# create_app(), router mouting, lifespan
+	core/
+		config.py			# Settings (pydantic-settings), env-driven
+		security.py			# hashing, JWT helpers
+	
+	api/
+		deps.py				# shared dependencies (DB, CurrentUser, ...)
+		v1/
+			tasks.py		# APIRouter for /api/v1/tasks
+			users.py		# APIRouter for /api/v1/users
+	services/
+		tasks_service.py	# business logic, transactions
+	repositories/
+		task_repo.py		# all 	SQL/ORM access for tasks
+	models/					# SQLAlchemy models
+	schemas/				# pydantic models (Create/Update/Out)
+
+
+
+
+routers -> tranlate HTTP <-> domain (parse input, call service, map exceptions to status codes - no business logic)
+services -> hold business rules and orchestrate transaction (No HTTP, no raw SQL)
+repositories -> encapsulates all data access (no business rules)
