@@ -34,9 +34,24 @@ loginForm.addEventListener('submit', async (e) =>{
 
 	// response from backend (req_url)
 	const response = await fetch(req_url, {
-		method: "POST",
+		method : "POST",
 		headers : {
-			"Content-Type": 'application'
-		}
-	})
+			"Content-Type": 'application/json'
+		},
+		body : JSON.stringify(data)
+	});
+
+	// response result
+	const result = await response.json();
+
+	if (response.ok) {
+		window.location.href = result.redirect
+	}
+	else {
+		// raise error
+		// console.log(`HTTP ${response.status}`)
+		const error = new Error(`HTTP ${response.status} ${result.detail}`)
+		error.status = response.status
+		throw error
+	}
 })
