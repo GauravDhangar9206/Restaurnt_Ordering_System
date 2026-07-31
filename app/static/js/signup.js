@@ -44,3 +44,48 @@ document.addEventListener("DOMContentLoaded", function() {
         passwordError.classList.add('d-none');
     });
 });
+
+
+// Sending data in JSON format (post request)
+const form = document.getElementById('signupForm')
+
+const action_url = form.action
+
+console.log(action_url);
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const first_name = document.getElementById('firstName').value
+    const last_name = document.getElementById('lastName').value
+    const email = document.getElementById('email').value
+    const password = document.getElementById('password').value
+    const confirm_password = document.getElementById('confirmPassword').value
+
+    const data = {
+        first_name : first_name,
+        last_name : last_name,
+        email : email,
+        password : password,
+        confirm_password : confirm_password
+    };
+
+    const response = await fetch(action_url, {
+        method : "POST",
+        headers : {
+            "Content-Type": 'application/json'
+        },
+        body : JSON.stringify(data)
+    });
+
+    const result = await response.json()
+
+    if (response.ok) {
+        window.location.href = result.redirect
+    }
+    else {
+        const error = new Error(`HTTP ${response.status} ${result.detail}`)
+        error.status = response.status
+        throw error
+    }
+})
