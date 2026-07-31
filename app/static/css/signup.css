@@ -1,0 +1,103 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+    color: #000;
+}
+
+/* Allow scrolling on the form side if the screen is too short */
+.signup-scroll {
+    overflow-y: auto;
+}
+
+/* Right Side Background Image */
+.bg-image {
+    /* Using a fresh, vibrant food image */
+    background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Creative Gradient Overlay for the image */
+.overlay-gradient {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+/* Floating Card Styling */
+.floating-card {
+    position: absolute;
+    bottom: 10%;
+    right: 10%;
+    max-width: 380px;
+    border-left: 5px solid #ffc107;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Custom Input Styling */
+.form-control {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    background-color: #fafafa;
+}
+
+.form-control:focus {
+    border-color: #ffc107;
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+}
+
+.input-group-text {
+    background-color: #fafafa;
+    border-left: none;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+}
+
+.form-control:focus + .input-group-text {
+    background-color: #fff;
+    border-color: #ffc107;
+}
+
+.form-control.border-end-0 {
+    border-right: none;
+}
+
+/* Custom Button Styling */
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    color: #000;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+}
+
+/* Link colors */
+a {
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #ffc107;
+}

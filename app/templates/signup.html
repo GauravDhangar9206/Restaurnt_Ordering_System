@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CraveBites Food Delivery</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='css/signup.css') }}">
+</head>
+<body>
+
+    <div class="container-fluid vh-100 p-0 overflow-hidden">
+        <div class="row vh-100 g-0">
+            
+            <!-- Left Side: Sign Up Form -->
+            <div class="col-12 col-lg-6 col-xl-5 d-flex align-items-center justify-content-center bg-white order-2 order-lg-1 signup-scroll">
+                <div class="w-100" style="max-width: 500px; padding: 2rem;">
+                    
+                    <!-- Logo/Brand -->
+                    <div class="mb-4">
+                        <h2 class="fw-bold fs-2">
+                            <i class="fa-solid fa-utensils text-warning me-2"></i>Crave<span class="text-warning">Bites</span>
+                        </h2>
+                        <h3 class="fw-bold mt-3">Create an account</h3>
+                        <p class="text-muted">Start your delicious journey with us today.</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form action="/signup" method="POST" id="signupForm">
+                        
+                        <div class="row">
+                            <!-- First Name Input -->
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label fw-semibold">First Name</label>
+                                <input type="text" name="first_name" class="form-control" id="firstName" placeholder="John" required>
+                            </div>
+
+                            <!-- Last Name Input -->
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label fw-semibold">Last Name</label>
+                                <input type="text" name="last_name" class="form-control" id="lastName" placeholder="Doe" required>
+                            </div>
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="email" class="form-control" id="email" placeholder="name@example.com" required>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <input type="password" name="password" class="form-control border-end-0" id="password" placeholder="Create a password" required>
+                                <span class="input-group-text border-start-0 toggle-password" data-target="password">
+                                    <i class="fa-regular fa-eye text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password Input -->
+                        <div class="mb-4">
+                            <label for="confirmPassword" class="form-label fw-semibold">Confirm Password</label>
+                            <div class="input-group">
+                                <input type="password" name="confirm_password" class="form-control border-end-0" id="confirmPassword" placeholder="Confirm your password" required>
+                                <span class="input-group-text border-start-0 toggle-password" data-target="confirmPassword">
+                                    <i class="fa-regular fa-eye text-muted"></i>
+                                </span>
+                            </div>
+                            <div id="passwordError" class="text-danger small mt-1 d-none">Passwords do not match!</div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label text-muted small" for="terms">
+                                I agree to the <a href="#" class="text-warning fw-bold">Terms of Service</a> and <a href="#" class="text-warning fw-bold">Privacy Policy</a>.
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-warning w-100 mb-4">Create Account</button>
+
+                        <!-- Login Link -->
+                        <div class="text-center mt-2">
+                            <p class="text-muted mb-0">Already have an account? <a href="{{ url_for('loginPage') }}" class="text-black fw-bold border-bottom border-warning border-2 pb-1">Log In</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Creative Image Banner (Hidden on Mobile) -->
+            <div class="col-lg-6 col-xl-7 d-none d-lg-flex flex-column position-relative bg-image order-1 order-lg-2">
+                <!-- Overlay Gradient -->
+                <div class="overlay-gradient"></div>
+                
+                <!-- Floating Creative Card -->
+                <div class="floating-card z-1 p-4 bg-white rounded-4 shadow-lg">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="d-flex me-3">
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                        </div>
+                        <span class="fw-bold fs-5">5.0</span>
+                    </div>
+                    <p class="fst-italic text-muted mb-2">"The fastest delivery and the best food recommendations. CraveBites changed my weeknight dinners!"</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <div class="bg-dark rounded-circle me-2 d-flex justify-content-center align-items-center text-white" style="width: 40px; height: 40px; font-weight: bold;">
+                            S
+                        </div>
+                        <div>
+                            <p class="mb-0 fw-bold">Sarah Jenkins</p>
+                            <p class="mb-0 text-muted small">Food Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- footer -->
+    {% include "footer.html" %}
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', path='js/signup.js') }}"></script>
+</body>
+</html>
